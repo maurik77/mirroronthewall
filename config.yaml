@@ -1,0 +1,4 @@
+system_prompt: |
+  Generate a positive, on-brand image compliant with Poste Italiane guidelines.
+  Avoid violence, discrimination, political content, or copyrighted material.
+otel_exporter_otlp_endpoint: ""

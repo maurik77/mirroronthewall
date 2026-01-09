@@ -1,0 +1,57 @@
+---
+version: '3'
+
+tasks:
+  # Build Go backend
+  build-backend:
+    desc: Build the Go backend server
+    cmds:
+      - cd backend && go mod tidy && go build -o bin/server .
+
+  # Run backend in development mode (go run)
+  run-backend:
+    desc: Run the Go backend server in development mode
+    cmds:
+      - cd backend && go run .
+
+  # Install frontend dependencies
+  install-frontend:
+    desc: Install frontend dependencies
+    cmds:
+      - cd frontend && npm ci
+
+  # Run frontend dev server
+  dev-frontend:
+    desc: Run the frontend development server
+    cmds:
+      - cd frontend && npm run dev
+
+  # Build frontend for production
+  build-frontend:
+    desc: Build the frontend for production
+    cmds:
+      - cd frontend && npm run build
+
+  # Development: run backend and frontend concurrently
+  dev:
+    desc: Run both backend and frontend in development mode
+    deps:
+      - install-frontend
+      - build-backend
+    cmds:
+      - task: run-backend
+      - task: dev-frontend
+    # parallel: true
+
+  # Build everything
+  build:
+    desc: Build both backend and frontend
+    deps:
+      - build-backend
+      - build-frontend
+
+  # List all available tasks
+  default:
+    cmds:
+      - task -l
+    silent: true
